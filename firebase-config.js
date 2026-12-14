@@ -1,5 +1,5 @@
 // Replace these with your web app config (Firebase console > Project settings > Your apps).
-const firebaseConfig = {
+window.firebaseConfig = {
 
   apiKey: "AIzaSyCntk6ph9Wx3n7f7mGri6iUMAuZq1lYytM",
 
