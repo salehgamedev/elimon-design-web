@@ -1,6 +1,6 @@
 # Elimon Workshop
 
-A shared, live editor for Elimon, moves and abilities.
+A shared, live editor for Elimon, moves, abilities, held items and status effects.
 
 ## 1. Create the Firebase project
 1. Go to https://console.firebase.google.com and create a project (Analytics isn't needed).
@@ -14,6 +14,8 @@ service cloud.firestore {
     match /elimon/{id}    { allow read, write: if true; }
     match /moves/{id}     { allow read, write: if true; }
     match /abilities/{id} { allow read, write: if true; }
+    match /items/{id}     { allow read, write: if true; }
+    match /effects/{id}   { allow read, write: if true; }
   }
 }
 ```
@@ -34,6 +36,8 @@ Open `index.html` in a browser. The top should show **Synced**.
 - `elimon`: name, spriteNote, description, types {0,1}, abilities {0,1,2} (ability IDs), stats {hp, sp, atk, def, spatk, spdef, spd}, learnset {key: {level, move (ID)}}, updatedAt
 - `moves`: name, category, type, power, accuracy, cost, description, updatedAt
 - `abilities`: name, description, updatedAt
+- `items` (held items): name, description, updatedAt
+- `effects` (status effects): name, description, updatedAt
 
 Moves and abilities are linked by ID, so renaming one updates it everywhere. When exporting to Godot, look up each ID to get the name.
 

@@ -15,8 +15,9 @@ h1{font-size:20px;margin:0 auto 0 0}
 button,input,select,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px;min-width:0}
 input,select,textarea{width:100%}
 button{cursor:pointer}
-nav{display:flex;gap:6px;width:100%}
-nav button{flex:1}
+nav{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+nav button{flex:1 1 30%}
+@media(min-width:641px){nav button{flex:1}}
 .on{border:2px solid var(--acc);font-weight:bold}
 #msg{color:var(--bad);font-weight:bold;width:100%}
 #msg:empty{display:none}
@@ -54,14 +55,17 @@ main{display:block}
 <script type="module">
 const TYPES=["normal","fire","water","electric","plant","frost","fighting","poison","earth","wind","ghost","dark","metal","magic"];
 const STATS=[["hp","Health"],["sp","Stamina"],["atk","Attack"],["def","Defense"],["spatk","Sp. Atk"],["spdef","Sp. Def"],["spd","Speed"]];
-const TABS={elimon:"Elimon",moves:"Moves",abilities:"Abilities"};
+const TABS={elimon:"Elimon",moves:"Moves",abilities:"Abilities",items:"Held items",effects:"Status effects"};
+const ONE={elimon:"Elimon",moves:"move",abilities:"ability",items:"held item",effects:"status effect"};
 const NEW={
   elimon:{name:"New Elimon",spriteNote:"",description:"",types:{0:"normal",1:""},abilities:{0:"",1:"",2:""},
     stats:Object.fromEntries(STATS.map(s=>[s[0],50])),learnset:{}},
   moves:{name:"New move",category:"physical",type:"normal",power:40,accuracy:100,cost:10,description:""},
-  abilities:{name:"New ability",description:""}
+  abilities:{name:"New ability",description:""},
+  items:{name:"New held item",description:""},
+  effects:{name:"New status effect",description:""}
 };
-const data={elimon:{},moves:{},abilities:{}};
+const data={elimon:{},moves:{},abilities:{},items:{},effects:{}};
 const selected={},pending={},timers={};
 let tab="elimon",shown="",db,fs;
 
@@ -112,8 +116,8 @@ function form(d){
 
 function render(){
   const id=selected[tab],d=data[tab][id];
-  setHTML($("tabs"),Object.entries(TABS).map(([k,v])=>`<button data-tab="${k}" class="${k===tab?"on":""}">${v}</button>`).join(""));
-  setHTML($("list"),`<button id="new">+ New ${tab==="elimon"?"Elimon":tab==="moves"?"move":"ability"}</button>`+
+  setHTML($("tabs"),Object.entries(TABS).map(([k,v])=>`<button data-tab="${k}" class="${k===tab?"on":""}">${v} (${Object.keys(data[k]).length})</button>`).join(""));
+  setHTML($("list"),`<button id="new">+ New ${ONE[tab]}</button>`+
     sorted(tab).map(([i,x])=>`<button data-id="${i}" class="${i===id?"on":""}">${esc(x.name||"(unnamed)")}<small>${esc(tab==="elimon"?Object.values(x.types||{}).filter(Boolean).join(" / "):x.type||"")}</small></button>`).join(""));
   document.querySelector("main").classList.toggle("editing",!!d);
 
